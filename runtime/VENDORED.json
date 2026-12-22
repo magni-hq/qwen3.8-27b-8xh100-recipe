@@ -1,0 +1,29 @@
+{
+  "files": {
+    "affinity.py": {
+      "bytes": 10127,
+      "sha256": "edb58d872adc8802199e2a5dc26f92b7d386b7893021cf66c6952dc552570601"
+    },
+    "check_copies.py": {
+      "bytes": 4073,
+      "sha256": "0c7dc7192b3d3709d623da0d39ed6bdd18052c509d9bf0a49358539d6f425185"
+    },
+    "common.py": {
+      "bytes": 33752,
+      "sha256": "da4c82adadcc6997e9e8f649a91268804b884481f1309ba702f43697e20a0981"
+    },
+    "pin_plan.py": {
+      "bytes": 26646,
+      "sha256": "18314767318e0bbbad10910f2b766ddf8824e7d682c5f9543ce876ef7742215b"
+    },
+    "router.py": {
+      "bytes": 157798,
+      "sha256": "4f745b01990c4e8810fbbca5fa85062a320c2aa1c338319487cbc14de2a61c99"
+    },
+    "scale.py": {
+      "bytes": 17151,
+      "sha256": "7c70e9a57f1704f7dc596f96cb71b706f5f6aa7066b3ab1be40c3c370339a47c"
+    }
+  },
+  "schema": "qwen38.repro.vendored.v1"
+}
