@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "model": "qwen/qwen3.8-27b",
+ "date": "2026-12-17",
+ "fetched_at_utc": "2026-12-17T23:02:00Z",
+ "source": "OpenRouter public API (/api/v1/models and /api/v1/models/qwen/qwen3.8-27b/endpoints)",
+ "source_urls": [
+  "https://openrouter.ai/api/v1/models",
+  "https://openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints"
+ ],
+ "units": "USD per 1,000,000 tokens",
+ "formula": "revenue_usd_per_node_h = 3600 * (out_tok_s * usd_per_1m_out + uncached_in_tok_s * usd_per_1m_in + cached_in_tok_s * usd_per_1m_cached) / 1e6",
+ "points": [
+  {
+   "name": "openrouter_list",
+   "label": "OpenRouter catalog list (qwen/qwen3.8-27b)",
+   "usd_per_1m_in": 0.45,
+   "usd_per_1m_out": 3.0,
+   "usd_per_1m_cached": 0.1,
+   "source": "https://openrouter.ai/api/v1/models id=qwen/qwen3.8-27b",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "openrouter_median",
+   "label": "OpenRouter active-endpoint median (n=22 status=0 endpoints with cache-read pricing)",
+   "usd_per_1m_in": 0.2,
+   "usd_per_1m_out": 1.959,
+   "usd_per_1m_cached": 0.0475,
+   "source": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-27b/endpoints (median of 22 status=0 endpoints with non-null input_cache_read)",
+   "date": "2026-12-17"
+  }
+ ],
+ "market_summary": {
+  "n_active_endpoints_with_cache": 22,
+  "usd_per_1m_in": {
+   "min": 0.035,
+   "p25": 0.06,
+   "median": 0.2,
+   "max": 0.45
+  },
+  "usd_per_1m_out": {
+   "min": 1.05,
+   "p25": 1.45,
+   "median": 1.959,
+   "max": 3.2
+  },
+  "usd_per_1m_cached": {
+   "min": 0.01632,
+   "p25": 0.035,
+   "median": 0.0475,
+   "max": 0.15
+  }
+ }
+}
