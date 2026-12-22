@@ -1,0 +1,19 @@
+# Copy to /etc/systemd/system/, set User and WorkingDirectory, then: systemctl enable --now qwen38
+[Unit]
+Description=Qwen3.8-27B 8xH100 recipe
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/qwen3.8-27b-8xh100-recipe
+ExecStartPre=-/opt/qwen3.8-27b-8xh100-recipe/serve.sh --stop
+ExecStart=/opt/qwen3.8-27b-8xh100-recipe/serve.sh
+Restart=always
+RestartSec=15
+TimeoutStartSec=infinity
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

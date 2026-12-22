@@ -1,0 +1,16 @@
+diff --git a/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py b/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+index c845b81..c68b9eb 100644
+--- a/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
++++ b/flashinfer/gdn_kernels/delta_rule_dsl/custom_compile_cache.py
+@@ -95,8 +95,10 @@ class KeyedCompileMixin:
+         return compile_key
+ 
+ 
+-@functools.cache
+ def _compile_options_tuple_key(options):
++    # Not memoized: CompileOption objects hash by identity, and callers (delta_rule_sm90.py:2465,
++    # sm12x_compile_options) build new ones per launch, so a functools.cache here grew by one entry
++    # per kernel launch with zero hits. The key is a few tuple items; building it is cheap.
+     return tuple((type(option), option.value) for option in options)
+ 
+ 
