@@ -1,0 +1,4 @@
+assets/
+qwen38-repro-work/
+__pycache__/
+*.pyc
